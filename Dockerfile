@@ -43,3 +43,5 @@ CMD ["node", "server.mjs"]
 # Redeploy retry: ten-column cement resale pricing table
 
 # Redeploy: allow split deliveries and confirm duplicate purchase orders
+
+# Redeploy retry 2026-11-30: purchase order duplicate confirmation
