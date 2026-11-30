@@ -2261,3 +2261,5 @@ main:has(#dashboard-view[hidden])>header #analysis-label{grid-column:2;grid-row:
 
 /* Distinct initial purchase-order status */
 .load-status.pd-implanted, html[data-colafix-theme] #granel-view select.load-status.pd-implanted, html[data-colafix-theme] #ensacado-view select.load-status.pd-implanted {background:#c7ddff!important;color:#173e80!important;-webkit-text-fill-color:#173e80!important;border-color:#729de0!important;}
+
+.price-edit-row .price-cell-input[readonly]{background:#dbeafe;color:#173e80;font-weight:700;cursor:default}.price-block.price-latest table,.price-block.price-previous table{min-width:1250px}.price-block table td,.price-block table th{vertical-align:middle}.price-block.price-latest td:nth-child(10){font-weight:700;color:#38d98b}
