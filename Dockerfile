@@ -37,3 +37,5 @@ CMD ["node", "server.mjs"]
 # Redeploy retry: PD Implantado and Agendado separate options
 
 # Redeploy: distinguish PD Implantado color from Agendado
+
+# Redeploy: functional cement resale pricing table
