@@ -2258,3 +2258,6 @@ main:has(#dashboard-view[hidden])>header #analysis-label{grid-column:2;grid-row:
 @media(max-width:620px){main>header:has(.dashboard-intranet-card),main:has(#dashboard-view[hidden])>header:has(.dashboard-intranet-card){grid-template-columns:minmax(0,1fr)}main>header .heading{grid-column:1;grid-row:1}main>header .dashboard-intranet-card{grid-column:1;grid-row:2}main>header #analysis-label,main:has(#dashboard-view[hidden])>header #analysis-label{grid-column:1;grid-row:3;justify-self:stretch;width:100%;max-width:none}main:has(#dashboard-view[hidden])>header #analysis-label{grid-row:2}}
 
 @media(min-width:1251px){.cement-week{grid-template-columns:repeat(var(--cement-day-count,5),minmax(190px,1fr));overflow-x:auto}}
+
+/* Distinct initial purchase-order status */
+.load-status.pd-implanted, html[data-colafix-theme] #granel-view select.load-status.pd-implanted, html[data-colafix-theme] #ensacado-view select.load-status.pd-implanted {background:#c7ddff!important;color:#173e80!important;-webkit-text-fill-color:#173e80!important;border-color:#729de0!important;}
