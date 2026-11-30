@@ -31,3 +31,5 @@ CMD ["node", "server.mjs"]
 # Redeploy: weekly cement calendar weekend visibility
 
 # Redeploy: PD IMPLANTADO status display 2026-11-30
+
+# Redeploy: separate PD Implantado and Agendado statuses
