@@ -35,3 +35,5 @@ CMD ["node", "server.mjs"]
 # Redeploy: separate PD Implantado and Agendado statuses
 
 # Redeploy retry: PD Implantado and Agendado separate options
+
+# Redeploy: distinguish PD Implantado color from Agendado
