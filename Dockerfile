@@ -29,3 +29,5 @@ EXPOSE 8080
 CMD ["node", "server.mjs"]
 
 # Redeploy: weekly cement calendar weekend visibility
+
+# Redeploy: PD IMPLANTADO status display 2026-11-30
