@@ -33,3 +33,5 @@ CMD ["node", "server.mjs"]
 # Redeploy: PD IMPLANTADO status display 2026-11-30
 
 # Redeploy: separate PD Implantado and Agendado statuses
+
+# Redeploy retry: PD Implantado and Agendado separate options
