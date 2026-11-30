@@ -41,3 +41,5 @@ CMD ["node", "server.mjs"]
 # Redeploy: functional cement resale pricing table
 
 # Redeploy retry: ten-column cement resale pricing table
+
+# Redeploy: allow split deliveries and confirm duplicate purchase orders
