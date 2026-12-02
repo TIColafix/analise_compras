@@ -49,3 +49,5 @@ CMD ["node", "server.mjs"]
 # Redeploy 2026-12-02: company-specific bulk cement contracts and monthly orders
 
 # Redeploy 2026-12-02: contract editing and uniform form controls
+
+# Redeploy 2026-12-02: compact dark contract pencil button
