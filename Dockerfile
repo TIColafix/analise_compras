@@ -47,3 +47,5 @@ CMD ["node", "server.mjs"]
 # Redeploy retry 2026-11-30: purchase order duplicate confirmation
 
 # Redeploy 2026-12-02: company-specific bulk cement contracts and monthly orders
+
+# Redeploy 2026-12-02: contract editing and uniform form controls
