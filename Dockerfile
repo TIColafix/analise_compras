@@ -51,3 +51,5 @@ CMD ["node", "server.mjs"]
 # Redeploy 2026-12-02: contract editing and uniform form controls
 
 # Redeploy 2026-12-02: compact dark contract pencil button
+
+# Redeploy 2026-12-03: editable MRP Excel export with status dropdown
