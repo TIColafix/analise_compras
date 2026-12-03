@@ -24,6 +24,8 @@ export function cementModule(kind){return kind==='granel'?'cimento-granel':kind=
 // Rotas protegidas por padrão. As coleções compartilhadas de cimento e
 // manutenção são filtradas e validadas no servidor por tipo de registro.
 export function routeModules(path){
+  if(path==='/api/mrp-control/mp')return ['materia-prima'];
+  if(path==='/api/mrp-control/insumos')return ['insumos'];
   if(path==='/data.json'||path==='/api/parameters'||path.startsWith('/api/import/'))return ['materia-prima'];
   if(path.startsWith('/api/indirect-materials'))return ['insumos'];
   if(path.startsWith('/api/maintenance-deadlines'))return ['manutencao'];
