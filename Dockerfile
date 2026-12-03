@@ -55,3 +55,5 @@ CMD ["node", "server.mjs"]
 # Redeploy 2026-12-03: editable MRP Excel export with status dropdown
 
 # Redeploy 2026-12-03: retry MRP Excel publication
+
+# Redeploy 2026-12-03: in-app editable purchase control
