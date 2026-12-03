@@ -17,7 +17,7 @@ COPY . .
 
 # O EasyPanel fornece GIT_SHA na compilação; a data indica a geração da imagem.
 ARG GIT_SHA
-RUN echo "MRP control release 2026-12-03-r2" && GIT_SHA="$GIT_SHA" node scripts/write-build-info.mjs
+RUN echo "MRP control filters print export 2026-12-03-r3" && GIT_SHA="$GIT_SHA" node scripts/write-build-info.mjs
 
 ENV NODE_ENV=production \
     PORT=8080 \
