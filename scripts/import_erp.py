@@ -22,9 +22,9 @@ def parse_erp(folder):
    for k,label in labels.items():
     m=re.search(re.escape(label)+r':\s*([\d.,]+)(?=\s|$)',line)
     if m:current[k]=number(m.group(1))
-   m=re.match(r'\s*([A-Z]{2,3})\s+(?:(\S+)\s+)?(?:(\d{2}/\d{2}/\d{4})\s+)?(\d{2}/\d{2}/\d{4})\s+([\d.,-]+)(?:\(([+-])\))?\s+([\d.,-]+)(.*)',line)
+   m=re.match(r'\s*([A-Z]{2,3})\s+(?:(\S+)\s+)?(?:(\d{2}/\d{2}/\d{4})\s+)?(\d{2}/\d{2}/\d{4})\s+([\d.,-]+)(?:\(([+-])\))?\s+([\d.,-]+|\*+)(?=\s|$)(.*)',line)
    if m:
-    typ,ref,start,end,q,sign,proj,msg=m.groups();amount=number(q);last=dict(id=current['id'],date=reportdate,type=typ,ref=ref or '',start=date(start),end=date(end),qty=amount,direction=sign,signedQty=amount*(-1 if sign=='-' else 1) if sign else None,projected=number(proj),message=msg.strip(),page=pi,row=f'p.{pi}',source=FILES[1]);moves.append(last)
+    typ,ref,start,end,q,sign,proj,msg=m.groups();amount=number(q);last=dict(id=current['id'],date=reportdate,type=typ,ref=ref or '',start=date(start),end=date(end),qty=amount,direction=sign,signedQty=amount*(-1 if sign=='-' else 1) if sign else None,projected=None if proj.startswith('*') else number(proj),message=('Saldo projetado indisponível no ERP ('+proj+'). '+msg.strip()).strip() if proj.startswith('*') else msg.strip(),page=pi,row=f'p.{pi}',source=FILES[1]);moves.append(last)
    elif re.match(r'\s*[A-Z]{2,3}\s+.*\d{2}/\d{2}/\d{4}',line):unmatched.append([FILES[1],pi,line])
    elif re.match(r'^\s+\d+\s*$',line) and last:last['ref']+=line.strip()
  stocks={};current=None
