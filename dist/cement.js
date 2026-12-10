@@ -49,7 +49,8 @@ if(kind==='granel'){
   try{stored=JSON.parse(localStorage.getItem('colafix-bulk-prices-v1')||'{}')}catch{return null}
   const date=form.elements.scheduledDate.value||new Date().toLocaleDateString('sv-SE');
   if(!Array.isArray(stored?.contracts))return null;
-  const company=form.elements.company.value,supplier=form.elements.supplier.value;
+  const supplier=form.elements.supplier.value,selectedCompany=form.elements.company.value;
+  const company=selectedCompany==='Argamazza'&&supplier==='Votorantim'?'Fixcol':selectedCompany;
   const available=stored.contracts.filter(x=>x&&x.number&&(x.company||'Colafix')===company&&(x.supplier||'Votorantim')===supplier&&(!x.start||x.start<=date)&&(!x.end||x.end>=date));
   available.sort((a,b)=>String(b.start||'').localeCompare(String(a.start||''))||String(b.end||'').localeCompare(String(a.end||'')));
   return available[0]||null;
