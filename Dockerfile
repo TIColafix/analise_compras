@@ -17,7 +17,7 @@ COPY . .
 
 # O EasyPanel fornece GIT_SHA na compilação; a data indica a geração da imagem.
 ARG GIT_SHA
-RUN echo "Argamazza Fixcol contract redeploy 2026-12-10-r21" && GIT_SHA="$GIT_SHA" node scripts/write-build-info.mjs
+RUN echo "Bagged cement Colafix Casaroli redeploy 2026-12-10-r22" && GIT_SHA="$GIT_SHA" node scripts/write-build-info.mjs
 
 ENV NODE_ENV=production \
     PORT=8080 \
