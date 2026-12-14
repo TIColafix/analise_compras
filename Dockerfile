@@ -7,7 +7,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY package*.json ./
-RUN echo "EasyPanel rebuild R25" && npm install --omit=dev --no-audit --no-fund
+RUN echo "EasyPanel rebuild R26" && npm install --omit=dev --no-audit --no-fund
 
 COPY scripts/requirements.txt /tmp/requirements.txt
 RUN python3 -m venv /opt/colafix-venv \
@@ -17,7 +17,7 @@ COPY . .
 
 # O EasyPanel fornece GIT_SHA na compilação; a data indica a geração da imagem.
 ARG GIT_SHA
-RUN echo "Effective bulk cement quotation dates 2026-12-14-r25" && GIT_SHA="$GIT_SHA" node scripts/write-build-info.mjs
+RUN echo "Bulk cement quotation editing 2026-12-14-r26" && GIT_SHA="$GIT_SHA" node scripts/write-build-info.mjs
 
 ENV NODE_ENV=production \
     PORT=8080 \
