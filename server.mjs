@@ -1,5 +1,5 @@
 import {existsSync} from 'node:fs';
-import {readLoads,saveLoad,deleteCementLoad,readDiesel,saveDiesel,readDeliveryDeadlines,saveDeliveryDeadline,deleteDeliveryDeadline,saveMonthlyOrder,saveBagPrices,saveBagProducts} from './cement-store.mjs';
+import {readLoads,saveLoad,deleteCementLoad,readDiesel,saveDiesel,deleteDiesel,readDeliveryDeadlines,saveDeliveryDeadline,deleteDeliveryDeadline,saveMonthlyOrder,saveBagPrices,saveBagProducts} from './cement-store.mjs';
 import {readMaintenance,saveMaintenance,deleteMaintenance} from './maintenance-store.mjs';
 import {readMaintenanceDeadlines,saveMaintenanceDeadline} from './maintenance-deadlines-store.mjs';
 import {createServer} from 'node:http';
@@ -403,6 +403,7 @@ createServer(async(req,res)=>{try{
   const data=await readLoads(root),granel=hasAccess(req,'cimento-granel'),ensacado=hasAccess(req,'cimento-ensacado');
   return reply(res,200,{...data,loads:(data.loads||[]).filter(x=>hasAccess(req,cementModule(x.kind))),...(!granel?{monthlyOrders:{}}:{}),...(!ensacado?{bagProducts:[],bagPrices:null}:{})});
  }
+ if(path.startsWith('/api/diesel/')&&req.method==='DELETE'){if(!allowedOrigin(req.headers.origin)||!isAdmin(req))return reply(res,403,{error:'Somente administrador pode excluir agendamentos de diesel.'});const id=decodeURIComponent(path.slice('/api/diesel/'.length));if(!id)return reply(res,400,{error:'Identificador obrigatório.'});const removed=await deleteDiesel(root,id);await audit(req,'excluir','diesel',{id:removed.id,scheduledDate:removed.scheduledDate,company:removed.company});return reply(res,200,{ok:true});}
  if(path==='/api/diesel'&&req.method==='GET')return reply(res,200,await readDiesel(root));
  if(path==='/api/supplier-price-history'&&req.method==='GET')return reply(res,200,{rows:await readDocument('supplier-price-history',[])});
  if(path==='/api/diesel-prices'&&req.method==='GET')return reply(res,200,{prices:await readDocument('diesel-prices',[])});
