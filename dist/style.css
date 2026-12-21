@@ -2263,3 +2263,11 @@ main:has(#dashboard-view[hidden])>header #analysis-label{grid-column:2;grid-row:
 .load-status.pd-implanted, html[data-colafix-theme] #granel-view select.load-status.pd-implanted, html[data-colafix-theme] #ensacado-view select.load-status.pd-implanted {background:#c7ddff!important;color:#173e80!important;-webkit-text-fill-color:#173e80!important;border-color:#729de0!important;}
 
 .price-edit-row .price-cell-input[readonly]{background:#dbeafe;color:#173e80;font-weight:700;cursor:default}.price-block.price-latest table,.price-block.price-previous table{min-width:1250px}.price-block table td,.price-block table th{vertical-align:middle}.price-block.price-latest td:nth-child(10){font-weight:700;color:#38d98b}
+
+/* Insumos/EPIs · MRP: aviso de base de dados no mesmo padrão do Monitoramento MRP */
+#indiretos-view .ind-base-note{display:flex;gap:18px;align-items:center;background:#fff5e5;border:1px solid #efdaba;color:#80571f;padding:10px 14px;border-radius:5px;font-size:13px;line-height:1.5;margin:0 0 16px}
+#indiretos-view .ind-base-note strong{font-size:12px;letter-spacing:.4px;white-space:nowrap}
+#indiretos-view .ind-mrp-filters{grid-template-columns:minmax(140px,1fr) minmax(140px,1fr) minmax(140px,1fr) auto auto auto auto;gap:12px}
+#indiretos-view .ind-mrp-count{white-space:nowrap;font-size:13px;padding-bottom:14px}
+@media(max-width:1100px){#indiretos-view .ind-mrp-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#indiretos-view .ind-mrp-filters{grid-template-columns:1fr}#indiretos-view .ind-base-note{flex-direction:column;align-items:flex-start;gap:6px}}

@@ -346,3 +346,15 @@ O `.dockerignore` impede a inclusão de `.git`, dados operacionais, arquivos de 
 ### Apresentação da gestão de usuários
 
 A tela `/usuarios` foi redesenhada com resumo de contas, busca por nome/usuário, filtro por situação, identificadores visuais para permissões e conta protegida e um formulário lateral responsivo. O aviso de migração é exibido quando houver contas ainda configuradas no ambiente. Edição, redefinição de senha, inativação, exclusão e proteção de Diego continuam usando as mesmas APIs; nenhuma conta foi modificada. Testes com dados fictícios verificaram filtros, indicadores, segurança do texto exibido e fluxos de autenticação e permissões. A verificação visual em navegador não foi possível neste ambiente; validar a aparência e a navegação em desktop e celular após disponibilizar a interface.
+
+
+## Insumos/EPIs · MRP com Data de análise (21/12/2026)
+
+A aba **Insumos/EPIs → MRP** passou a seguir o layout do Monitoramento MRP da matéria-prima: seletor **Data de análise** no cabeçalho, aviso amarelo **BASE DE DADOS** e o botão verde **Controle de compras** ao lado de **Gerar PDF** (ambos aparecem na visão "Compras indicadas pelo ERP (CSV)").
+
+- A data lista os lotes registrados em `indirect-materials-history`. Por padrão vale o último lote importado, como antes. Ao escolher outra data, as "Compras indicadas pelo ERP" passam a ser os pedidos (`erpIds`) daquele lote, com os valores atuais de cada pedido.
+- Não existem snapshots históricos de saldo, consumo e perfil dos insumos: esses valores continuam sendo os atuais. O aviso da tela informa isso.
+- **Controle de compras** reutiliza `openMrpControl` de `app.js` (exposta em `window`) e a rota já existente `/api/mrp-control/insumos`. Códigos com mais de uma unidade não somam quantidades (aparece "Não informada").
+- `app.js`: o `#analysis-label` fica visível em `insumos-mrp` somente quando `indirect-materials.js` preencheu o seletor (`dataset.owner='insumos'`); o `onchange` do app ignora essa rota. A troca de data é tratada em `indirect-materials.js`.
+- Validação: teste no navegador com dados de exemplo (troca de lote, banner, abertura do Controle de compras, seletor oculto na aba Estoque). Os testes `node --test` e os dados reais não foram executados nesta sessão.
+- Pendência encontrada, não corrigida: o segundo `<script>` inline de `dist/index.html` tem uma linha corrompida (`row.style.css?v=agenda-7da39f93'display:flex...`, provavelmente um `cssText=` alterado por engano ao versionar o CSS) e gera "Invalid or unexpected token" no console.
