@@ -87,7 +87,7 @@ function indirectPendingPanel(code,unit){
 
 function render(){if(!root)return;syncIndirectNav();const f=filtered(),late=rows.filter(x=>status(x)==='Atrasado').length,upcoming=rows.filter(x=>x.status!=='Recebido'&&x.delivery>=today()).length;
 const mrpSuppliers=[...new Set(rows.map(x=>x.supplier).filter(Boolean))].sort();
-const mrpQuery=root.dataset.mrpQuery||'',mrpSupplier=root.dataset.mrpSupplier||'',mrpDisplay=root.dataset.mrpDisplay||'all';
+const mrpQuery=root.dataset.mrpQuery||'',mrpSupplier=root.dataset.mrpSupplier||'',mrpDisplay=root.dataset.mrpDisplay||'erp';
 const lotKey=h=>iso(h?.date)||String(h?.date||'').slice(0,10);const pickedLot=root.dataset.mrpDate&&history.find(h=>lotKey(h)===root.dataset.mrpDate);const latest=pickedLot||history[0];const mrpDate=lotKey(latest);const activeIds=Array.isArray(latest?.erpIds)?new Set(latest.erpIds):null;
 const isCurrentERP=x=>x.source==='erp-released-order'&&x.status!=='Cancelado'&&!!activeIds&&activeIds.has(x.id);
 const mrpCandidates=tab==='MRP'?rows.filter(x=>(!mrpSupplier||x.supplier===mrpSupplier)&&(!mrpQuery||[x.code,x.description,x.order].join(' ').toLowerCase().includes(mrpQuery.toLowerCase()))&&(mrpDisplay==='all'||(mrpDisplay==='erp'&&isCurrentERP(x))||(mrpDisplay==='alert'&&x.stock!=null&&x.safety!=null&&x.stock<x.safety)||(mrpDisplay==='review'&&(x.stock==null||x.safety==null)))):f;
@@ -184,5 +184,5 @@ function table(heads,rs){return '<div class="table-scroll"><table><thead><tr>'+h
 const indirectToggle=document.querySelector('#nav-indirect-toggle');
 if(indirectToggle)indirectToggle.addEventListener('click',e=>{e.preventDefault();const children=document.querySelector('#nav-indirect-children');const closing=!children.hidden;indirectToggle.dataset.collapsed=String(closing);children.hidden=closing;indirectToggle.setAttribute('aria-expanded',String(!closing));indirectToggle.classList.toggle('indirect-active',!closing)});
 document.querySelectorAll('#nav-indirect-children a').forEach(a=>a.addEventListener('click',()=>{if(indirectToggle)indirectToggle.dataset.collapsed='false'}));
-syncIndirectNav();load();window.addEventListener('hashchange',()=>{syncIndirectNav();if(Object.hasOwn(routeTabs,location.hash.slice(1)))load()});
+syncIndirectNav();load();window.addEventListener('hashchange',()=>{syncIndirectNav();if(location.hash.slice(1)==='insumos-mrp')delete root.dataset.mrpDisplay;if(Object.hasOwn(routeTabs,location.hash.slice(1)))load()});
 document.querySelector('#analysis')?.addEventListener('change',e=>{if(location.hash.slice(1)!=='insumos-mrp')return;root.dataset.mrpDate=String(e.target.value||'');render()});
